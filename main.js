@@ -43,6 +43,27 @@ const PROJECTS = [
       "GoF design patterns applied to realistic industrial-automation scenarios — PLC adapters, cell controller facade, undoable machine commands — fully unit-tested.",
     tech: ["Java 17", "Maven", "JUnit 5", "UML"],
   },
+  {
+    name: "industrial-protocol-gateway",
+    tag: "IT/OT integration",
+    description:
+      "Asynchronous gateway that polls Modbus TCP and OPC UA devices, maps raw registers to typed tags with scaling and deadband, and publishes to MQTT and a REST API.",
+    tech: ["Python", "asyncio", "Modbus", "OPC UA", "MQTT"],
+  },
+  {
+    name: "predictive-maintenance-ml",
+    tag: "Machine learning",
+    description:
+      "End-to-end predictive maintenance: leakage-safe rolling features, failure classifier and anomaly detector (PR-AUC 0.88), evaluation report and Flask inference API.",
+    tech: ["Python", "scikit-learn", "pandas", "Flask", "Docker"],
+  },
+  {
+    name: "maintenance-workorders-laravel",
+    tag: "Web application",
+    description:
+      "Maintenance management app: asset hierarchy, work order state machine, scheduled preventive plans, IoT alarm intake and KPI dashboard (MTTR, MTBF).",
+    tech: ["PHP", "Laravel", "Sanctum", "MySQL", "Blade"],
+  },
 ];
 
 function renderProjects() {
@@ -142,6 +163,7 @@ function reveal() {
 }
 
 document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("project-count").textContent = PROJECTS.length;
 renderProjects();
 typeRoles();
 drawGrid();
