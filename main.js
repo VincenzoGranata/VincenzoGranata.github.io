@@ -64,6 +64,27 @@ const PROJECTS = [
       "Maintenance management app: asset hierarchy, work order state machine, scheduled preventive plans, IoT alarm intake and KPI dashboard (MTTR, MTBF).",
     tech: ["PHP", "Laravel", "Sanctum", "MySQL", "Blade"],
   },
+  {
+    name: "ev-smart-charging-optimizer",
+    tag: "Optimisation",
+    description:
+      "Smart charging for multi-charger sites: equal-share and EDF heuristics against linear-programming schedules under grid limits, PV and tariffs — output as OCPP charging profiles.",
+    tech: ["Python", "SciPy / HiGHS", "FastAPI", "OCPP", "matplotlib"],
+  },
+  {
+    name: "supply-chain-traceability-contracts",
+    tag: "Blockchain",
+    description:
+      "Smart contracts for agri-food lot traceability: lineage across merges and splits, two-step custody, recall propagation and Merkle-anchored record notarisation.",
+    tech: ["Solidity", "Hardhat", "TypeScript", "OpenZeppelin"],
+  },
+  {
+    name: "lite-bpmn-engine",
+    tag: "Process automation",
+    description:
+      "Embeddable BPMN 2.0 engine: token-based execution with gateways, timers, messages, error boundaries and subprocesses, persistence and a REST API.",
+    tech: ["TypeScript", "Node.js", "Fastify", "BPMN 2.0", "Vitest"],
+  },
 ];
 
 function renderProjects() {
