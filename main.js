@@ -152,17 +152,21 @@ function drawGrid() {
       if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
       if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
     }
+    const css = getComputedStyle(document.documentElement);
+    const gridLine = css.getPropertyValue("--grid-line").trim();
+    const gridDot = css.getPropertyValue("--grid-dot").trim();
+    const alpha = document.documentElement.dataset.theme === "light" ? 0.22 : 0.12;
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
         const a = nodes[i], b = nodes[j];
         const d = Math.hypot(a.x - b.x, a.y - b.y);
         if (d < max) {
-          ctx.strokeStyle = `rgba(61, 214, 198, ${0.12 * (1 - d / max)})`;
+          ctx.strokeStyle = `rgba(${gridLine}, ${alpha * (1 - d / max)})`;
           ctx.lineWidth = devicePixelRatio;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
-      ctx.fillStyle = "rgba(245, 184, 65, .5)";
+      ctx.fillStyle = gridDot;
       ctx.fillRect(nodes[i].x - devicePixelRatio, nodes[i].y - devicePixelRatio, 2 * devicePixelRatio, 2 * devicePixelRatio);
     }
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(frame);
@@ -189,3 +193,20 @@ renderProjects();
 typeRoles();
 drawGrid();
 reveal();
+
+// Theme toggle
+(() => {
+  const btn = document.getElementById("theme-toggle");
+  const root = document.documentElement;
+  const render = () => {
+    const light = root.dataset.theme === "light";
+    btn.textContent = light ? "☾" : "☀";
+    btn.title = light ? "Dark mode" : "Light mode";
+  };
+  btn.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    localStorage.setItem("theme", root.dataset.theme);
+    render();
+  });
+  render();
+})();
