@@ -1,0 +1,148 @@
+const GITHUB = "https://github.com/VincenzoGranata";
+
+const PROJECTS = [
+  {
+    name: "ocpp-central-system",
+    tag: "EV charging",
+    description:
+      "Lightweight OCPP 1.6-J Central System in async Python: charge point sessions, transactions, meter values, remote start/stop, admin API and a charge point simulator.",
+    tech: ["Python", "asyncio", "WebSocket", "OCPP", "Docker"],
+  },
+  {
+    name: "mqtt-energy-collector",
+    tag: "Energy · IoT",
+    description:
+      "Microservice that ingests inverter and datalogger telemetry over MQTT, normalises heterogeneous payloads, stores time series and raises rule-based alerts.",
+    tech: ["Python", "MQTT", "SQLite", "Observer", "Docker Compose"],
+  },
+  {
+    name: "amr-fleet-orchestrator",
+    tag: "Intralogistics",
+    description:
+      "Fleet manager for autonomous mobile robots: mission scheduling with pluggable strategies, battery-aware charging, robot state machine, REST API and live dashboard.",
+    tech: ["Python", "Flask", "Dijkstra", "Strategy", "JavaScript"],
+  },
+  {
+    name: "lab-notebook-ledger",
+    tag: "Research data",
+    description:
+      "Electronic lab notebook with hash-chained, tamper-evident records, reviewer sign-off, sample lot lineage and FAIR JSON-LD export.",
+    tech: ["Python", "Flask", "SQLAlchemy", "PostgreSQL", "JSON-LD"],
+  },
+  {
+    name: "iot-realtime-dashboard",
+    tag: "Real-time web",
+    description:
+      "Node.js telemetry dashboard: HTTP and MQTT ingestion, rolling statistics, threshold alarms and live charts pushed to the browser over WebSocket.",
+    tech: ["Node.js", "Express", "WebSocket", "MQTT", "Canvas"],
+  },
+  {
+    name: "industrial-patterns-java",
+    tag: "Software design",
+    description:
+      "GoF design patterns applied to realistic industrial-automation scenarios — PLC adapters, cell controller facade, undoable machine commands — fully unit-tested.",
+    tech: ["Java 17", "Maven", "JUnit 5", "UML"],
+  },
+];
+
+function renderProjects() {
+  const list = document.getElementById("project-list");
+  list.innerHTML = PROJECTS.map(
+    (p) => `
+    <article class="project reveal">
+      <div class="project-head">
+        <span class="project-tag">${p.tag}</span>
+      </div>
+      <h3>${p.name}</h3>
+      <p>${p.description}</p>
+      <ul class="tech">${p.tech.map((t) => `<li>${t}</li>`).join("")}</ul>
+      <div class="links">
+        <a href="${GITHUB}/${p.name}" target="_blank" rel="noopener">source ↗</a>
+        <a href="${GITHUB}/${p.name}#readme" target="_blank" rel="noopener">docs ↗</a>
+      </div>
+    </article>`
+  ).join("");
+}
+
+function typeRoles() {
+  const el = document.getElementById("typed");
+  const roles = ["IoT platforms", "industrial integration", "EV charging", "event-driven backends", "web dashboards"];
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let r = 0, i = roles[0].length, deleting = true;
+  const tick = () => {
+    const word = roles[r];
+    el.textContent = word.slice(0, i);
+    if (deleting) {
+      i--;
+      if (i < 0) { deleting = false; r = (r + 1) % roles.length; i = 0; }
+    } else {
+      i++;
+      if (i > roles[r].length) { deleting = true; setTimeout(tick, 1600); return; }
+    }
+    setTimeout(tick, deleting ? 40 : 80);
+  };
+  setTimeout(tick, 1800);
+}
+
+function drawGrid() {
+  const canvas = document.getElementById("grid");
+  const ctx = canvas.getContext("2d");
+  const nodes = [];
+  const resize = () => {
+    canvas.width = innerWidth * devicePixelRatio;
+    canvas.height = innerHeight * devicePixelRatio;
+    nodes.length = 0;
+    const count = Math.min(60, Math.floor((innerWidth * innerHeight) / 26000));
+    for (let n = 0; n < count; n++) {
+      nodes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.25 * devicePixelRatio,
+        vy: (Math.random() - 0.5) * 0.25 * devicePixelRatio,
+      });
+    }
+  };
+  const max = 150 * devicePixelRatio;
+  const frame = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const a of nodes) {
+      a.x += a.vx; a.y += a.vy;
+      if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+      if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+    }
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i], b = nodes[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < max) {
+          ctx.strokeStyle = `rgba(61, 214, 198, ${0.12 * (1 - d / max)})`;
+          ctx.lineWidth = devicePixelRatio;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = "rgba(245, 184, 65, .5)";
+      ctx.fillRect(nodes[i].x - devicePixelRatio, nodes[i].y - devicePixelRatio, 2 * devicePixelRatio, 2 * devicePixelRatio);
+    }
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(frame);
+  };
+  addEventListener("resize", resize);
+  resize();
+  frame();
+}
+
+function reveal() {
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("visible")),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll(".section, .project").forEach((el) => {
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+renderProjects();
+typeRoles();
+drawGrid();
+reveal();
