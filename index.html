@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vincenzo Granata — Software Engineer · IoT &amp; Industrial Systems</title>
+  <meta name="description" content="Vincenzo Granata, Software Engineer based in Naples, Italy. IoT platforms, industrial integration, EV charging, event-driven backends.">
+  <meta property="og:title" content="Vincenzo Granata — Software Engineer">
+  <meta property="og:description" content="IoT platforms, industrial integration and event-driven backends.">
+  <meta property="og:image" content="assets/profile.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0f14'/><text x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23f5b841' text-anchor='middle'>VG</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="grid" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a href="#top" class="logo">vg<span>/</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="dot"></span> Naples, Italy · Open to collaborations</p>
+        <h1>Vincenzo<br>Granata</h1>
+        <p class="role">Software Engineer — <span class="typed" id="typed">IoT platforms</span><span class="caret">_</span></p>
+        <p class="lead">I build software that talks to the physical world: EV chargers, inverters, mobile robots and PLCs —
+          and the web platforms that make their data useful.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View projects</a>
+          <a href="https://github.com/VincenzoGranata" class="btn btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/vincenzogranata4-se" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="assets/profile.jpg" alt="Portrait of Vincenzo Granata" width="600" height="800">
+        <div class="telemetry">
+          <div><span>status</span><b class="ok">● online</b></div>
+          <div><span>stack</span><b>python · php · js · java</b></div>
+          <div><span>focus</span><b>iot · industrial · cloud</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2 class="section-title"><span>01</span> About</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm a software engineer with a background in Electronic and Computer Engineering, currently completing a
+            Master's degree in Computer Engineering (Distributed, Cloud and Intelligent Systems) at the University of
+            Campania “Luigi Vanvitelli”.</p>
+          <p>Since 2023 I've been working on web applications and IoT solutions in industrial and energy contexts:
+            integrating EV charging stations over <b>OCPP</b>, collecting telemetry from inverters and dataloggers over
+            <b>MQTT</b>, connecting <b>autonomous mobile robots</b> and PLCs to factory systems, and building the
+            dashboards operators use every day.</p>
+          <p>I care about the whole lifecycle — requirements, UML/BPMN modelling, clean architecture, tests, CI/CD and
+            documentation. I like systems that are boring in production.</p>
+        </div>
+        <ul class="facts">
+          <li><b>3+</b><span>years building IoT &amp; web software</span></li>
+          <li><b>6</b><span>open-source projects on GitHub</span></li>
+          <li><b>ISIPM‑Base®</b><span>Project Management qualification, 2025</span></li>
+          <li><b>B2</b><span>English · native Italian</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <h2 class="section-title"><span>02</span> Experience</h2>
+      <ol class="timeline">
+        <li>
+          <div class="when">2023 — present</div>
+          <div class="what">
+            <h3>Software Engineer <small>· Software &amp; IoT company, Naples</small></h3>
+            <ul>
+              <li>Web applications on a customised PHP framework; IoT dashboards integrated with microcontrollers.</li>
+              <li>EV charging integration via OCPP: device-to-backend communication, session handling, interoperability testing.</li>
+              <li>Python microservices collecting MQTT telemetry from inverters and dataloggers, with real-time alerting.</li>
+              <li>Backend integration of autonomous mobile robots with PLCs and industrial systems (REST, Modbus, OPC UA).</li>
+              <li>Electronic lab notebook with tamper-evident records and lot traceability for research projects.</li>
+              <li>Requirements analysis with stakeholders, UML &amp; BPMN modelling, technical specs, test plans, manuals.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="when">2023 — present</div>
+          <div class="what">
+            <h3>M.Sc. Computer Engineering <small>· University of Campania “L. Vanvitelli”</small></h3>
+            <p>Curriculum: Distributed, Cloud and Intelligent Systems.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">— 2023</div>
+          <div class="what">
+            <h3>B.Sc. Electronic &amp; Computer Engineering <small>· University of Campania “L. Vanvitelli”</small></h3>
+            <p>Academic projects in optimisation (timetabling) and software engineering &amp; machine learning.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <h2 class="section-title"><span>03</span> Selected projects</h2>
+      <p class="section-sub">Independent open-source work — each repository ships with tests, CI, Docker and documentation.</p>
+      <div class="projects" id="project-list"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <h2 class="section-title"><span>04</span> Skills</h2>
+      <div class="skills">
+        <div class="skill-group"><h3>Languages</h3><p>Python · PHP · JavaScript · Java · C · C++ · SQL</p></div>
+        <div class="skill-group"><h3>Frameworks</h3><p>Flask · Laravel · Node.js / Express · asyncio</p></div>
+        <div class="skill-group"><h3>IoT &amp; Industrial</h3><p>MQTT · OCPP 1.6‑J · Modbus · OPC UA · REST device APIs · AMR fleets · RFID</p></div>
+        <div class="skill-group"><h3>Data</h3><p>PostgreSQL · MySQL · SQLite · time-series &amp; NoSQL stores</p></div>
+        <div class="skill-group"><h3>DevOps</h3><p>Docker · GitHub Actions · Jenkins · Git / Gitea</p></div>
+        <div class="skill-group"><h3>Quality</h3><p>TDD · PyTest · JUnit · code review · technical writing</p></div>
+        <div class="skill-group"><h3>Design</h3><p>UML · BPMN · design patterns · monolith, n‑tier &amp; microservices · event-driven</p></div>
+        <div class="skill-group"><h3>Ways of working</h3><p>Scrum · Kanban · project management (ISIPM‑Base®)</p></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <h2 class="section-title"><span>05</span> Contact</h2>
+      <p class="contact-lead">Have an IoT, integration or backend challenge? Let's talk.</p>
+      <div class="contact-links">
+        <a href="mailto:vincenzogranata30@gmail.com" class="btn btn-primary">vincenzogranata30@gmail.com</a>
+        <a href="https://www.linkedin.com/in/vincenzogranata4-se" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/VincenzoGranata" class="btn btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Vincenzo Granata</span>
+    <span class="mono">built with plain HTML, CSS &amp; JS · hosted on GitHub Pages</span>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
